@@ -22,6 +22,17 @@
         .user-bar { max-width: 600px; margin: 0 auto 10px auto; display: flex; justify-content: space-between; align-items: center; background: #343a40; color: white; padding: 8px 15px; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
         .btn-logout { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px; }
 
+        .user-bar-actions { display:flex; align-items:center; gap:8px; position:relative; }
+        .top-options-btn { background:rgba(255,255,255,.13); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:9px; padding:7px 11px; font-size:18px; cursor:pointer; line-height:1; }
+        .top-options-btn:hover { background:rgba(255,255,255,.23); }
+        .top-options-menu { display:none; position:absolute; right:0; top:calc(100% + 9px); min-width:190px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 12px 30px rgba(15,23,42,.18); padding:6px; z-index:1500; }
+        .top-options-menu.show { display:block; }
+        .top-options-menu button { width:100%; text-align:left; border:0; background:transparent; color:#273449; padding:11px 12px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
+        .top-options-menu button:hover { background:#f1f5f9; }
+        .top-options-menu button[hidden] { display:none; }
+        #userManagementContainer { display:none; }
+
+
         .container { max-width: 600px; margin: 0 auto 20px auto; background: white; padding: 20px; border-radius: 0 0 8px 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         h2 { text-align: center; color: #333; margin-top: 5px; }
         
@@ -162,6 +173,192 @@
                 margin: 0 !important; 
             }
         }
+    
+
+    /* ===== Modern responsive UI refresh (functionality and IDs preserved) ===== */
+    :root {
+        --ink: #172033;
+        --muted: #687386;
+        --line: #e5eaf1;
+        --surface: #ffffff;
+        --page: #f3f6fb;
+        --primary: #2457d6;
+        --primary-dark: #1946b8;
+        --green: #16845b;
+        --shadow: 0 8px 28px rgba(22, 34, 56, .07);
+        --radius: 16px;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--page);
+        color: var(--ink);
+        padding: 24px;
+        line-height: 1.45;
+    }
+    .user-bar {
+        max-width: 1180px; margin: 0 auto 14px; padding: 12px 18px;
+        border-radius: 14px; background: #17243b; box-shadow: var(--shadow);
+        font-size: 14px; min-height: 46px;
+    }
+    .btn-logout { border-radius: 9px; padding: 8px 13px; background: #e34d5b; }
+    .tab-container {
+        max-width: 1180px; margin: 0 auto; padding: 6px; gap: 6px;
+        border: 1px solid var(--line); border-radius: 15px 15px 0 0;
+        background: #e9eef7; overflow-x: auto;
+    }
+    .tab-btn {
+        border-radius: 10px; padding: 13px 16px; color: #526078;
+        background: transparent; white-space: nowrap; font-size: 14px;
+    }
+    .tab-btn.active {
+        color: var(--primary); background: #fff; border: 0;
+        box-shadow: 0 2px 8px rgba(30, 50, 90, .08);
+    }
+    .container {
+        max-width: 1180px; margin: 0 auto 22px; padding: 28px;
+        border: 1px solid var(--line); border-top: 0;
+        border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow);
+    }
+    h2 { text-align: left; color: var(--ink); font-size: 23px; letter-spacing: -.45px; margin: 8px 0 22px; }
+    h3 { color: var(--ink); }
+    #load-status {
+        text-align: left; background: #f0f6ff; color: #2854a6;
+        border: 1px solid #dce8ff; border-radius: 10px; padding: 10px 13px;
+        margin: 0 0 22px; font-weight: 600;
+    }
+    .form-group { margin-bottom: 17px; }
+    label { color: #344158; font-size: 13px; font-weight: 650; margin-bottom: 7px; }
+    input, textarea, select {
+        border: 1px solid #d8e0eb; border-radius: 10px; background: #fff;
+        color: var(--ink); padding: 11px 13px; font: inherit; font-size: 14px;
+        outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus, select:focus {
+        border-color: #7da2f4; box-shadow: 0 0 0 3px rgba(36, 87, 214, .11);
+    }
+    textarea { min-height: 88px; }
+    .toggle-group {
+        border: 1px solid var(--line); background: #f8faff;
+        border-radius: 11px; padding: 12px 14px; margin: 14px 0;
+    }
+    .toggle-group input[type="checkbox"] { accent-color: var(--primary); }
+    .toggle-group label { font-size: 14px; }
+    table {
+        border-collapse: separate; border-spacing: 0; overflow: hidden;
+        border: 1px solid var(--line); border-radius: 12px; margin-top: 18px;
+    }
+    th { background: #f2f5fa; color: #526078; padding: 12px 8px; font-size: 12px; }
+    td { padding: 7px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    td textarea.tbl-cell-input {
+        border: 1px solid #e1e7ef; border-radius: 8px; background: #fbfcfe;
+        min-height: 40px; padding: 9px 7px; font-size: 13px;
+    }
+    .btn {
+        border-radius: 10px; padding: 12px 16px; font-size: 14px;
+        transition: transform .15s, filter .15s; margin-top: 10px;
+    }
+    .btn:hover, .btn-action-edit:hover, .btn-action-down:hover,
+    .btn-action-del:hover, .btn-action-restore:hover { filter: brightness(.96); }
+    .btn:active { transform: translateY(1px); }
+    .btn-add { background: var(--primary); }
+    .btn-add:hover { background: var(--primary-dark); }
+    .btn-save, .btn-new-bill { background: var(--green); }
+    .btn-update { background: #c77b19; }
+    .btn-print { background: #24344f; font-size: 16px; }
+    .btn-del { width: 30px; height: 30px; border-radius: 8px; padding: 0; }
+    .calculation-box {
+        background: #f7f9fd; border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px; margin-top: 20px;
+    }
+    .total-display { color: #526078; font-size: 14px; padding: 7px 0; }
+    .grand-total-display {
+        color: var(--ink); font-size: 21px; border-top: 1px solid #dfe5ee;
+        margin-top: 8px; padding-top: 13px;
+    }
+    .balance-display { color: var(--green); font-size: 18px; }
+    .history-box {
+        max-width: 1180px; margin: 0 auto 22px; padding: 22px;
+        border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    .history-box h3 {
+        font-size: 18px; letter-spacing: -.2px; border-bottom: 1px solid var(--line);
+        padding-bottom: 13px; margin-bottom: 16px;
+    }
+    .search-input { border-radius: 10px; background: #f9fbfe; }
+    .history-list { max-height: 480px; overflow-y: auto; }
+    .history-item {
+        padding: 14px; border: 1px solid var(--line); border-radius: 12px;
+        margin-bottom: 9px; gap: 12px; background: #fff; align-items: center;
+    }
+    .history-item:last-child { border-bottom: 1px solid var(--line); }
+    .history-details { color: #27344a; line-height: 1.6; }
+    .history-actions { flex-wrap: wrap; }
+    .user-tag { color: var(--muted); font-size: 11px; }
+    .btn-action-edit, .btn-action-down, .btn-action-del, .btn-action-restore {
+        border-radius: 8px; padding: 8px 10px; font-size: 12px;
+    }
+    .status-select { border-radius: 8px; padding: 8px; }
+    .subtab-container { border: 0; background: #f2f5fa; padding: 5px; border-radius: 11px; gap: 5px; }
+    .subtab-btn { border: 0; border-radius: 8px; background: transparent; padding: 10px 8px; }
+    .subtab-btn.active { background: var(--primary); }
+    .dots-btn { border-radius: 8px; border-color: var(--line); }
+    .dots-dropdown { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(20,30,50,.16); }
+    .login-card {
+        max-width: 370px; border: 1px solid var(--line); border-radius: 18px;
+        padding: 30px; box-shadow: 0 20px 60px rgba(22,34,56,.13);
+    }
+    .login-card h2 { text-align: center; margin-bottom: 22px; }
+    .modal { backdrop-filter: blur(5px); }
+    .no-history { padding: 28px 12px; color: var(--muted); }
+    @media (min-width: 900px) {
+        #bill-tab > .form-group:first-child { max-width: 280px; }
+        #bill-tab > h2, #order-tab > h2 { margin-top: 4px; }
+        #bill-tab > .form-group:nth-of-type(2),
+        #order-tab > .form-group:nth-of-type(2) { display: inline-block; width: calc(50% - 10px); margin-right: 12px; vertical-align: top; }
+        #bill-tab > .form-group:nth-of-type(3),
+        #order-tab > .form-group:nth-of-type(3) { display: inline-block; width: calc(50% - 10px); vertical-align: top; }
+        #bill-tab > .form-group:last-of-type,
+        #order-tab > .form-group:last-of-type { max-width: 100%; }
+    }
+    @media (max-width: 700px) {
+        body { padding: 10px; }
+        .user-bar { border-radius: 11px; padding: 10px 12px; }
+        .tab-container { border-radius: 12px 12px 0 0; }
+        .tab-btn { padding: 12px 10px; font-size: 12px; }
+        .container { padding: 16px 12px; border-radius: 0 0 12px 12px; }
+        h2 { font-size: 20px; }
+        .history-box { padding: 15px 12px; border-radius: 13px; }
+        .history-item { align-items: flex-start; flex-direction: column; }
+        .history-actions { width: 100%; }
+        .history-actions button, .history-actions select { flex: 1; }
+        table { font-size: 12px; }
+        th { font-size: 11px; padding: 9px 4px; }
+        td { padding: 4px 3px; }
+        td textarea.tbl-cell-input { font-size: 12px; padding: 8px 4px; }
+        .calculation-box { padding: 13px; }
+        #bill-tab > .form-group, #order-tab > .form-group { width: 100%; }
+    }
+    @media (max-width: 380px) {
+        .tab-btn { padding: 10px 7px; font-size: 11px; }
+        .container { padding: 13px 9px; }
+        .history-actions { gap: 5px; }
+        .btn-action-edit, .btn-action-down, .btn-action-del, .btn-action-restore { padding: 7px 8px; }
+    }
+
+
+        .customer-details-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(130px,1fr); gap:8px; margin:10px 0 14px; }
+        .customer-details-grid .form-group { margin:0; min-width:0; }
+        .customer-details-grid input { padding:9px 10px; }
+        .customer-details-grid .address-field { grid-column:1 / -1; }
+        .customer-details-grid label { font-size:12px; margin:0 0 4px 2px; color:#526174; }
+        @media (max-width:420px) {
+            .customer-details-grid { grid-template-columns:minmax(0,1.15fr) minmax(105px,.85fr); gap:6px; }
+            .customer-details-grid input { font-size:14px; padding:8px; }
+        }
+
     </style>
 </head>
 <body>
@@ -186,7 +383,16 @@
     <!-- User Navigation Bar -->
     <div class="user-bar">
         <span>👤 User: <strong id="currentUserDisplay">---</strong></span>
-        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+        <div class="user-bar-actions">
+            <div style="position:relative;">
+                <button class="top-options-btn" type="button" aria-label="Open options" title="Options"
+                    onclick="toggleTopOptions(event)">⚙</button>
+                <div id="topOptionsMenu" class="top-options-menu">
+                    <button id="userManagementMenuItem" type="button" hidden onclick="toggleUserManagement()">👥 User Management</button>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="handleLogout()">Logout</button>
+        </div>
     </div>
 
     <!-- Tab Buttons -->
@@ -209,13 +415,19 @@
 
             <h2>Rough Bill</h2>
             
-            <div class="form-group">
-                <label>Customer Name</label>
-                <input type="text" id="custName" placeholder="Name">
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="text" id="custPhone" placeholder="Phone">
+            <div class="customer-details-grid">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="custName" placeholder="Customer name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="custPhone" placeholder="Phone number">
+                </div>
+                <div class="form-group address-field">
+                    <label>Address</label>
+                    <input type="text" id="custAddress" placeholder="Customer address">
+                </div>
             </div>
 
             <table id="itemTable">
@@ -272,13 +484,19 @@
                 <input type="datetime-local" id="orderDateTime">
             </div>
 
-            <div class="form-group">
-                <label>Customer Name</label>
-                <input type="text" id="orderCustName" placeholder="Customer Name">
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="text" id="orderCustPhone" placeholder="Phone Number">
+            <div class="customer-details-grid">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="orderCustName" placeholder="Customer name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="orderCustPhone" placeholder="Phone number">
+                </div>
+                <div class="form-group address-field">
+                    <label>Address</label>
+                    <input type="text" id="orderCustAddress" placeholder="Customer address">
+                </div>
             </div>
 
             <table id="orderItemTable">
@@ -400,6 +618,7 @@
         <hr style="border: 1px solid black; margin: 0 0 5px 0;">
         <p style="margin: 2px 0;">Name: <span id="r-name"></span></p>
         <p style="margin: 2px 0;">Phone: <span id="r-phone"></span></p>
+        <p id="r-address-row" style="margin: 2px 0; display:none;">Address: <span id="r-address"></span></p>
         
         <table class="print-table">
             <thead id="r-table-header"></thead>
@@ -509,14 +728,15 @@
                 document.getElementById('loginOverlay').style.display = 'none';
                 document.getElementById('currentUserDisplay').innerText = loggedInUser;
 
-                if (loggedInUser === "V kumar") {
-                    document.getElementById('userManagementContainer').style.display = 'block';
-                } else {
-                    document.getElementById('userManagementContainer').style.display = 'none';
-                }
+                const isAdmin = loggedInUser === "V kumar";
+                document.getElementById('userManagementMenuItem').hidden = !isAdmin;
+                document.getElementById('userManagementContainer').style.display = 'none';
+                document.getElementById('topOptionsMenu').classList.remove('show');
             } else {
                 document.getElementById('loginOverlay').style.display = 'flex';
                 document.getElementById('userManagementContainer').style.display = 'none';
+                document.getElementById('userManagementMenuItem').hidden = true;
+                document.getElementById('topOptionsMenu').classList.remove('show');
             }
         }
 
@@ -656,6 +876,7 @@
         function isBillFormEmpty() {
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
             const desc = document.getElementById('receiptDescription').value.trim();
             
             let hasItems = false;
@@ -667,7 +888,7 @@
                 }
             });
 
-            return !name && !phone && !desc && !hasItems;
+            return !name && !phone && !address && !desc && !hasItems;
         }
 
         function parseNumericQty(valueStr) {
@@ -679,6 +900,7 @@
         function resetBillForm() {
             document.getElementById('custName').value = '';
             document.getElementById('custPhone').value = '';
+            document.getElementById('custAddress').value = '';
             document.getElementById('discountInput').value = '';
             document.getElementById('paidInput').value = '';
             document.getElementById('receiptDescription').value = '';
@@ -824,6 +1046,7 @@
 
             const name = document.getElementById('orderCustName').value || "Customer";
             const phone = document.getElementById('orderCustPhone').value || "---";
+            const address = document.getElementById('orderCustAddress').value.trim();
             const rawDateTime = document.getElementById('orderDateTime').value;
             const formattedDate = customFormatDateTime(rawDateTime);
             const descriptionText = document.getElementById('orderDescription').value.trim();
@@ -852,7 +1075,8 @@
                 const orderPayload = {
                     createdAt: Date.now(),
                     name: name,
-                    phone: phone, 
+                    phone: phone,
+                    address: address,
                     rawDateTime: rawDateTime,
                     dateText: formattedDate,
                     items: items,
@@ -954,6 +1178,25 @@
             });
         }
 
+        function toggleTopOptions(event) {
+            event.stopPropagation();
+            document.getElementById('topOptionsMenu').classList.toggle('show');
+        }
+
+        function toggleUserManagement() {
+            if (loggedInUser !== "V kumar") return;
+            const panel = document.getElementById('userManagementContainer');
+            const opening = panel.style.display === 'none' || !panel.style.display;
+            panel.style.display = opening ? 'block' : 'none';
+            document.getElementById('topOptionsMenu').classList.remove('show');
+            if (opening) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        window.addEventListener('click', function() {
+            const menu = document.getElementById('topOptionsMenu');
+            if (menu) menu.classList.remove('show');
+        });
+
         /* Toggle Vertical Dots Dropdown Menu */
         function toggleDotsMenu(event, menuId) {
             event.stopPropagation();
@@ -1034,6 +1277,7 @@
 
             document.getElementById('orderCustName').value = order.name || '';
             document.getElementById('orderCustPhone').value = order.phone || '';
+            document.getElementById('orderCustAddress').value = order.address || '';
             if (order.rawDateTime) {
                 document.getElementById('orderDateTime').value = order.rawDateTime;
             }
@@ -1087,6 +1331,7 @@
             currentEditingBillKey = null; 
             document.getElementById('custName').value = order.name || '';
             document.getElementById('custPhone').value = order.phone || '';
+            document.getElementById('custAddress').value = order.address || '';
             document.getElementById('paidInput').value = order.advance > 0 ? order.advance : '';
             document.getElementById('receiptDescription').value = order.description || '';
 
@@ -1145,10 +1390,15 @@
                 if (selectedHistoryOrder) {
                     document.getElementById('r-name').innerText = selectedHistoryOrder.name || "---";
                     document.getElementById('r-phone').innerText = selectedHistoryOrder.phone || "---";
+                    document.getElementById('r-address').innerText = selectedHistoryOrder.address || '';
+                    document.getElementById('r-address-row').style.display = selectedHistoryOrder.address ? 'block' : 'none';
                     document.getElementById('r-date').innerText = selectedHistoryOrder.dateText || "---";
                 } else {
                     document.getElementById('r-name').innerText = document.getElementById('orderCustName').value || "---";
                     document.getElementById('r-phone').innerText = document.getElementById('orderCustPhone').value || "---";
+                    const orderAddress = document.getElementById('orderCustAddress').value.trim();
+                    document.getElementById('r-address').innerText = orderAddress;
+                    document.getElementById('r-address-row').style.display = orderAddress ? 'block' : 'none';
                     const rawDateTimeInput = document.getElementById('orderDateTime').value;
                     document.getElementById('r-date').innerText = customFormatDateTime(rawDateTimeInput);
                 }
@@ -1227,6 +1477,9 @@
                 document.getElementById('r-title').innerText = "INVOICE";
                 document.getElementById('r-name').innerText = document.getElementById('custName').value || "---";
                 document.getElementById('r-phone').innerText = document.getElementById('custPhone').value || "---";
+                const billAddress = document.getElementById('custAddress').value.trim();
+                document.getElementById('r-address').innerText = billAddress;
+                document.getElementById('r-address-row').style.display = billAddress ? 'block' : 'none';
                 const rawDateTimeInput = document.getElementById('billDateTime').value;
                 document.getElementById('r-date').innerText = customFormatDateTime(rawDateTimeInput);
                 
@@ -1306,6 +1559,7 @@
 
             const name = document.getElementById('custName').value || "Customer";
             const phone = document.getElementById('custPhone').value || "---";
+            const address = document.getElementById('custAddress').value.trim();
             const rawDateTime = document.getElementById('billDateTime').value;
             const formattedDate = customFormatDateTime(rawDateTime);
             const descriptionText = document.getElementById('receiptDescription').value.trim();
@@ -1317,6 +1571,7 @@
             textOutput += `Date/Time: ${formattedDate}\n`;
             textOutput += `Customer : ${name}\n`;
             textOutput += `Phone    : ${phone}\n`;
+            if (address) textOutput += `Address  : ${address}\n`;
             textOutput += `--------------------------------\n`;
             textOutput += `Item            Rate    Qty    Total \n`;
             textOutput += `--------------------------------\n`;
@@ -1361,7 +1616,8 @@
             const billPayload = {
                 createdAt: Date.now(),
                 name: name,
-                phone: phone, 
+                phone: phone,
+                address: address,
                 rawDateTime: rawDateTime,
                 dateText: formattedDate,
                 items: items,
@@ -1467,6 +1723,7 @@
 
             document.getElementById('custName').value = bill.name || '';
             document.getElementById('custPhone').value = bill.phone || '';
+            document.getElementById('custAddress').value = bill.address || '';
             if (bill.rawDateTime) {
                 document.getElementById('billDateTime').value = bill.rawDateTime;
             }
