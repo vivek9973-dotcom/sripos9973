@@ -155,7 +155,7 @@
                 margin: 0 auto !important;
                 padding: 0 !important;
                 font-family: 'Courier New', Courier, monospace !important; 
-                font-size: 18px !important; 
+                font-size: var(--receipt-print-size, 18px) !important; 
                 color: black !important;
                 line-height: 1.15 !important;
                 font-weight: bold !important;
@@ -164,9 +164,9 @@
             .print-table { width: 100%; border-top: 2px solid black; border-bottom: 2px solid black; margin: 4px 0; border-collapse: collapse; table-layout: auto; }
             .print-table th, .print-table td { text-align: left; padding: 3px 0; vertical-align: top; word-break: break-word; white-space: pre-wrap; }
             .text-right { text-align: right; }
-            .print-summary-line { font-size: 18px; margin-top: 2px; }
-            .grand-total-line { border-top: 2px dashed black; margin-top: 4px; padding-top: 3px; font-size: 19px; }
-            .print-description { border-top: 1px dashed black; margin-top: 8px; padding-top: 4px; font-size: 16px; line-height: 1.2; font-weight: normal; }
+            .print-summary-line { font-size: 1em; margin-top: 2px; }
+            .grand-total-line { border-top: 2px dashed black; margin-top: 4px; padding-top: 3px; font-size: 1.06em; }
+            .print-description { border-top: 1px dashed black; margin-top: 8px; padding-top: 4px; font-size: 0.89em; line-height: 1.2; font-weight: normal; }
             
             @page { 
                 size: 80mm auto; 
@@ -353,6 +353,12 @@
         .customer-details-grid .form-group { margin:0; min-width:0; }
         .customer-details-grid input { padding:9px 10px; }
         .customer-details-grid .address-field { grid-column:1 / -1; }
+        .customer-name-wrap { position:relative; }
+        .customer-suggestions { display:none; position:absolute; left:0; right:0; top:100%; z-index:1600; background:#fff; border:1px solid #d6dce5; border-radius:8px; box-shadow:0 8px 22px rgba(20,35,55,.16); max-height:230px; overflow-y:auto; }
+        .customer-suggestion { display:block; width:100%; padding:10px 12px; border:0; border-bottom:1px solid #edf0f4; background:#fff; text-align:left; cursor:pointer; color:#263449; font-size:14px; }
+        .customer-suggestion:last-child { border-bottom:0; }
+        .customer-suggestion:hover, .customer-suggestion:focus { background:#f1f6ff; }
+        .customer-suggestion small { display:block; color:#718096; margin-top:3px; font-size:11px; }
         .customer-details-grid label { font-size:12px; margin:0 0 4px 2px; color:#526174; }
         @media (max-width:420px) {
             .customer-details-grid { grid-template-columns:minmax(0,1.15fr) minmax(105px,.85fr); gap:6px; }
@@ -388,6 +394,19 @@
                 <button class="top-options-btn" type="button" aria-label="Open options" title="Options"
                     onclick="toggleTopOptions(event)">⚙</button>
                 <div id="topOptionsMenu" class="top-options-menu">
+                    <div style="padding:10px 12px; border-bottom:1px solid #edf0f4;">
+                        <label for="printTextSize" style="display:block; font-size:13px; font-weight:700; color:#273449; margin-bottom:6px;">🖨️ Print Text Size</label>
+                        <select id="printTextSize" onchange="setPrintTextSize(this.value)" onclick="event.stopPropagation()" style="width:100%; padding:8px; font-size:14px; border:1px solid #d7dce4; border-radius:7px;">
+                            <option value="12">Very Small</option>
+                            <option value="14">Small</option>
+                            <option value="16">Medium</option>
+                            <option value="18">Large</option>
+                            <option value="20">Extra Large</option>
+                            <option value="22">XXL</option>
+                            <option value="24">Maximum</option>
+                        </select>
+                        <div style="font-size:11px; color:#718096; margin-top:5px;">Applies to bill and order printouts.</div>
+                    </div>
                     <button id="userManagementMenuItem" type="button" hidden onclick="toggleUserManagement()">👥 User Management</button>
                 </div>
             </div>
@@ -416,9 +435,10 @@
             <h2>Rough Bill</h2>
             
             <div class="customer-details-grid">
-                <div class="form-group">
+                <div class="form-group customer-name-wrap">
                     <label>Customer Name</label>
-                    <input type="text" id="custName" placeholder="Customer name">
+                    <input type="text" id="custName" placeholder="Customer name" autocomplete="off" oninput="showCustomerSuggestions('bill')" onfocus="showCustomerSuggestions('bill')">
+                    <div id="billCustomerSuggestions" class="customer-suggestions"></div>
                 </div>
                 <div class="form-group">
                     <label>Phone Number</label>
@@ -451,7 +471,7 @@
                     <label style="font-size: 14px;">Discount Amount (₹)</label>
                     <input type="number" id="discountInput" placeholder="0.00" value="" oninput="updateTotals()" style="padding: 6px; font-size: 14px; text-align: right;">
                 </div>
-                <div class="total-display grand-total-display">Grand Total: ₹<span id="grandTotalUI">0.00</span></div>
+                <div class="total-display grand-total-display">Grand Total: ₹<input type="number" id="grandTotalInput" placeholder="0.00" value="" step="0.01" min="0" oninput="updateTotals()" style="width:130px; max-width:45%; padding:4px 6px; font-size:18px; font-weight:bold; color:#d32f2f; text-align:right; border:1px solid #ddd; border-radius:4px; background:#fff;"></div>
                 
                 <div class="form-group" style="max-width: 200px; margin-left: auto; text-align: right; margin-top: 10px;">
                     <label style="font-size: 14px;">Paid Amount (₹)</label>
@@ -485,9 +505,10 @@
             </div>
 
             <div class="customer-details-grid">
-                <div class="form-group">
+                <div class="form-group customer-name-wrap">
                     <label>Customer Name</label>
-                    <input type="text" id="orderCustName" placeholder="Customer name">
+                    <input type="text" id="orderCustName" placeholder="Customer name" autocomplete="off" oninput="showCustomerSuggestions('order')" onfocus="showCustomerSuggestions('order')">
+                    <div id="orderCustomerSuggestions" class="customer-suggestions"></div>
                 </div>
                 <div class="form-group">
                     <label>Phone Number</label>
@@ -888,7 +909,8 @@
                 }
             });
 
-            return !name && !phone && !address && !desc && !hasItems;
+            const manualTotal = parseFloat(document.getElementById('grandTotalInput').value) || 0;
+            return !name && !phone && !address && !desc && !hasItems && manualTotal <= 0;
         }
 
         function parseNumericQty(valueStr) {
@@ -902,6 +924,7 @@
             document.getElementById('custPhone').value = '';
             document.getElementById('custAddress').value = '';
             document.getElementById('discountInput').value = '';
+            document.getElementById('grandTotalInput').value = '';
             document.getElementById('paidInput').value = '';
             document.getElementById('receiptDescription').value = '';
             document.querySelector('#itemTable tbody').innerHTML = '';
@@ -925,14 +948,25 @@
                 subTotal += rowTotal;
             });
 
+            const hasItems = Array.from(rows).some(row => row.querySelector('.i-name').value.trim() !== '');
             const discount = parseFloat(document.getElementById('discountInput').value) || 0;
-            const grandTotal = Math.max(0, subTotal - discount);
+            const manualTotalInput = document.getElementById('grandTotalInput');
+            let grandTotal;
+            if (hasItems) {
+                grandTotal = Math.max(0, subTotal - discount);
+                manualTotalInput.value = grandTotal.toFixed(2);
+                manualTotalInput.readOnly = true;
+                manualTotalInput.style.background = '#f1f3f5';
+            } else {
+                grandTotal = Math.max(0, parseFloat(manualTotalInput.value) || 0);
+                manualTotalInput.readOnly = false;
+                manualTotalInput.style.background = '#fff';
+            }
             
             const paidAmount = parseFloat(document.getElementById('paidInput').value) || 0;
             const balanceTotal = grandTotal - paidAmount;
 
             document.getElementById('subTotalUI').innerText = subTotal.toFixed(2);
-            document.getElementById('grandTotalUI').innerText = grandTotal.toFixed(2);
             document.getElementById('balanceTotalUI').innerText = balanceTotal.toFixed(2);
 
             document.getElementById('r-subtotal').innerText = subTotal.toFixed(2);
@@ -1182,6 +1216,23 @@
             event.stopPropagation();
             document.getElementById('topOptionsMenu').classList.toggle('show');
         }
+
+        function setPrintTextSize(value) {
+            const allowedSizes = [12, 14, 16, 18, 20, 22, 24];
+            const size = allowedSizes.includes(Number(value)) ? Number(value) : 18;
+            document.documentElement.style.setProperty('--receipt-print-size', size + 'px');
+            localStorage.setItem('receiptPrintTextSize', String(size));
+        }
+
+        function loadPrintTextSize() {
+            const savedSize = Number(localStorage.getItem('receiptPrintTextSize') || 18);
+            const allowedSizes = [12, 14, 16, 18, 20, 22, 24];
+            const size = allowedSizes.includes(savedSize) ? savedSize : 18;
+            document.documentElement.style.setProperty('--receipt-print-size', size + 'px');
+            const selector = document.getElementById('printTextSize');
+            if (selector) selector.value = String(size);
+        }
+        document.addEventListener('DOMContentLoaded', loadPrintTextSize);
 
         function toggleUserManagement() {
             if (loggedInUser !== "V kumar") return;
@@ -1593,7 +1644,7 @@
 
             const subTotal = document.getElementById('subTotalUI').innerText;
             const discount = parseFloat(document.getElementById('discountInput').value) || 0;
-            const grandTotal = document.getElementById('grandTotalUI').innerText;
+            const grandTotal = (parseFloat(document.getElementById('grandTotalInput').value) || 0).toFixed(2);
             const paidAmount = parseFloat(document.getElementById('paidInput').value) || 0;
             const balanceTotal = document.getElementById('balanceTotalUI').innerText;
 
@@ -1662,6 +1713,61 @@
                 statusDiv.style.color = "#28a745";
             }
         }
+
+        function showCustomerSuggestions(formType) {
+            const isOrder = formType === 'order';
+            const nameInput = document.getElementById(isOrder ? 'orderCustName' : 'custName');
+            const list = document.getElementById(isOrder ? 'orderCustomerSuggestions' : 'billCustomerSuggestions');
+            const query = nameInput.value.trim().toLowerCase();
+            list.innerHTML = '';
+            if (!query) { list.style.display = 'none'; return; }
+
+            // Use the newest saved bill for each customer name + phone combination.
+            const seen = new Set();
+            const matches = [...allFetchedBills]
+                .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+                .filter(bill => {
+                    const name = String(bill.name || '').trim();
+                    if (!name || name === 'Customer' || !name.toLowerCase().includes(query)) return false;
+                    const key = name.toLowerCase() + '|' + String(bill.phone || '').trim();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                }).slice(0, 8);
+
+            if (!matches.length) { list.style.display = 'none'; return; }
+            matches.forEach(bill => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'customer-suggestion';
+                const title = document.createElement('span');
+                title.textContent = bill.name || 'Customer';
+                const detail = document.createElement('small');
+                detail.textContent = [bill.phone && bill.phone !== '---' ? bill.phone : '', bill.address || ''].filter(Boolean).join(' • ');
+                option.appendChild(title);
+                if (detail.textContent) option.appendChild(detail);
+                option.addEventListener('pointerdown', function(event) {
+                    event.preventDefault();
+                    selectPreviousCustomer(bill, formType);
+                });
+                list.appendChild(option);
+            });
+            list.style.display = 'block';
+        }
+
+        function selectPreviousCustomer(bill, formType) {
+            const isOrder = formType === 'order';
+            document.getElementById(isOrder ? 'orderCustName' : 'custName').value = bill.name || '';
+            document.getElementById(isOrder ? 'orderCustPhone' : 'custPhone').value = bill.phone && bill.phone !== '---' ? bill.phone : '';
+            document.getElementById(isOrder ? 'orderCustAddress' : 'custAddress').value = bill.address || '';
+            document.getElementById(isOrder ? 'orderCustomerSuggestions' : 'billCustomerSuggestions').style.display = 'none';
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.customer-name-wrap')) {
+                document.querySelectorAll('.customer-suggestions').forEach(list => list.style.display = 'none');
+            }
+        });
 
         function listenToCloudBills() {
             db.ref('bills').on('value', (snapshot) => {
